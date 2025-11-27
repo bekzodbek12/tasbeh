@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tasbeh</title>
+  <style>
+    body {
+      background: darkgray;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: sans-serif;
+      margin: 0;
+    }
+
+    .tasbeh-wrapper {
+      border: 3px solid white;
+      border-radius: 12px;
+      padding: 25px 40px;
+      background-color: #222;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 300px;
+      width: 80px;
+      height: 90x;
+      border-radius: 40px;
+    }
+
+    .tasbeh-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 200px;
+    }
+
+    .counter {
+      background: bisque;
+      color: black;
+      font-size: 2.5em; 
+      padding: 10px;
+      border-radius: 25px;
+      margin-bottom: 30px;
+      min-width: 80px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .zikr {
+      font-size: 1.3em;
+      margin-bottom: 25px;
+      user-select: none;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      padding: 24px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 90px;
+      background-color: #ccc;
+      cursor: pointer;
+      box-shadow: 0 0 8px #000;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #bbb;
+    }
+
+    .circle-button {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 1.1em;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #aaa;
+      box-shadow: 0 0 8px #000;
+      color: white;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    .circle-button:hover {
+      background-color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tasbeh-wrapper">
+    <div class="tasbeh-container">
+      <div class="counter" id="count">0</div>
+      <div class="zikr" id="zikr">Subhanallah</div>
+      
+      <div class="buttons">
+        <button onclick="increment()"></button>
+        <button class="circle-button" onclick="reset()"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+    const zikrDisplay = document.getElementById("zikr");
+
+    function increment() {
+      count++;
+      if (count > 99) count = 1;
+      updateDisplay();
+    }
+
+    function reset() {
+      count = 0;
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      countDisplay.textContent = count;
+
+      if (count === 0 || count <= 33) {
+        zikrDisplay.textContent = "Subhanallah";
+      } else if (count <= 66) {
+        zikrDisplay.textContent = "Alhamdulillah";
+      } else {
+        zikrDisplay.textContent = "Allohu Akbar";
+      }
+    }
+    updateDisplay();
+  </script>
+
+</body>
+</html>
